@@ -36,6 +36,19 @@ namespace ADO_CRUD.Models
                 return students;
             }
         }
+
+        public void AddStudent(Student std)
+        {
+            using(SqlConnection con = new SqlConnection(cs))
+            {
+                string query = "Insert into students(Name, Course) values(@Name, @Course)";
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@Name",std.Name);
+                cmd.Parameters.AddWithValue("@Course", std.Course);
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }
                 

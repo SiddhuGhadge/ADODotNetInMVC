@@ -10,5 +10,18 @@ namespace ADO_CRUD.Controllers
             var list = dal.GetAll();
             return View(list);
         }
+
+        [HttpGet]
+        public ViewResult AddStudent()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult AddStudent(Student std)
+        {
+            dal.AddStudent(std);
+            return RedirectToAction("DisplayStudents");
+        }
     }
 }
