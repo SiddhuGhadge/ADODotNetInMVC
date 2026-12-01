@@ -1,0 +1,29 @@
+﻿@model IEnumerable<ADO_CRUD.Models.Student>
+@{
+    ViewBag.Title = "DisplayStudents";
+}
+
+<h2>Display Students</h2>
+@Html.ActionLink("Add New","Addtudent")
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>@Html.DisplayNameFor(S => S.Id)</th>
+        <th>@Html.DisplayNameFor(S => S.Name)</th>
+        <th>@Html.DisplayNameFor(S => S.Course)</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var std in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(S => std.Id)</td>
+            <td>@Html.DisplayFor(S => std.Name)</td>
+            <td>@Html.DisplayFor(S => std.Course)</td>
+            <td>
+                @Html.ActionLink("View", "DisplayStudent", new { Id = std.Id })
+                @Html.ActionLink("Edit", "UpdateStudent", new { Id = std.Id })
+                @Html.ActionLink("Delete", "DeleteStudent", new { Id = std.Id })
+            </td>
+        </tr>
+    }
+</table>
+
