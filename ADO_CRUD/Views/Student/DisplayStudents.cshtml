@@ -20,8 +20,9 @@
             <td>@Html.DisplayFor(S => std.Course)</td>
             <td>
                 @Html.ActionLink("View", "DisplayStudent", new { Id = std.Id })
-                @Html.ActionLink("Edit", "UpdateStudent", new { Id = std.Id })
-                @Html.ActionLink("Delete", "DeleteStudent", new { Id = std.Id })
+                @Html.ActionLink("Edit", "Edit", new { Id = std.Id })
+                @Html.ActionLink("Delete", "DeleteStudent", new { Id = std.Id }, 
+                                new {onclick="return confirm('Are you sure of deleting this record?')"})
             </td>
         </tr>
     }

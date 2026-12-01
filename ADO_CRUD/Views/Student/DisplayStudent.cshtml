@@ -1,0 +1,22 @@
+﻿@model ADO_CRUD.Models.Student
+@{
+    ViewBag.Title = "DisplayStudent";
+}
+
+<h2>Display Student</h2>
+
+<table>
+    <tr>
+        <td>Id: @Model.Id</td>
+    </tr>
+    <tr>
+        <td>Name: @Model.Name</td>
+    </tr>
+    <tr>
+        <td>Course: @Model.Course</td>
+    </tr>
+
+</table>
+<tr>
+    @Html.ActionLink("Back", "DisplayStudents")
+</tr>
